@@ -6,6 +6,8 @@ Type the name of a commodity (for example `Okra`) and the program prints the mod
 
 ## Data
 
+> **Note on the data source:** The dataset used in this project comes from the **Philippine Statistics Authority (PSA)**. All price data belongs to the PSA. This project only analyzes it and is not affiliated with or endorsed by the PSA.
+
 Monthly wholesale selling prices of fruit vegetables, 2010 to 2026, from the Philippine Statistics Authority's agricultural commodity price data. The program uses the national ("PHILIPPINES") rows only and drops the annual columns.
 
 Put the CSV in a `data/` folder next to the code. It covers 13 commodities: ampalaya (two varieties), chayote, baguio cucumber, two eggplant varieties, green jackfruit, okra, patola, squash, ripe tomato, green tomato and upo.
@@ -76,6 +78,19 @@ The model beats the naive baseline on 11 of 13 commodities, but usually by only 
 - Test over several time windows instead of a single 24-month split.
 - Add outside data such as rainfall or typhoon records.
 - Predict by region.
+
+## Developer Takeaway / Learned Skills
+
+- Learned how to clean data: reshaping wide monthly columns into rows, handling missing values (`..` markers), parsing dates, filtering to one commodity and filling missing months so every row is one month apart.
+- Learned how a data pipeline works: cleaning, feature preparation, model training, evaluation and prediction as separate steps, each in its own file and function.
+- Got familiarized with the Linear Regression model: training it with scikit-learn and reading its predictions.
+- Data interpretation: reading error percentages, comparing the model with a baseline, and reporting honestly where the model does and does not help.
+- Feature engineering for time series: lag features (1, 2, 3 and 12 months back) and month-of-year dummy variables for seasonality.
+- Time-series evaluation: a time-ordered train/test split (the last 24 months held out) instead of a random one, and a naive baseline to measure against.
+- Model evaluation: mean absolute error (MAE) and error as a percentage of the average price.
+- Writing modular code: functions, imports between files, and avoiding circular imports.
+- Debugging: tracing `KeyError`, `IndentationError` and mismatched column names across files.
+- Version control and documentation: using Git and GitHub, and writing a README with results and limitations.
 
 ## Files
 
